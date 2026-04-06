@@ -25,4 +25,39 @@ export const users = mysqlTable("users", {
 export type User = typeof users.$inferSelect;
 export type InsertUser = typeof users.$inferInsert;
 
-// TODO: Add your tables here
+export const posts = mysqlTable("posts", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(),
+  sessionId: varchar("sessionId", { length: 64 }).notNull(),
+  platform: mysqlEnum("platform", ["twitter", "linkedin", "instagram", "facebook"]).notNull(),
+  content: text("content").notNull(),
+  topic: text("topic"),
+  tone: varchar("tone", { length: 64 }),
+  audience: text("audience"),
+  keywords: text("keywords"),
+  model: varchar("model", { length: 64 }).default("sonnet").notNull(),
+  characterCount: int("characterCount").notNull(),
+  imageUrl: text("imageUrl"),
+  metadata: text("metadata"), // JSON string for structured data
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type Post = typeof posts.$inferSelect;
+export type InsertPost = typeof posts.$inferInsert;
+
+export const sessions = mysqlTable("sessions", {
+  id: varchar("id", { length: 64 }).primaryKey(),
+  userId: int("userId").notNull(),
+  topic: text("topic"),
+  tone: varchar("tone", { length: 64 }),
+  audience: text("audience"),
+  keywords: text("keywords"),
+  model: varchar("model", { length: 64 }).default("sonnet").notNull(),
+  videoAnalysisData: text("videoAnalysisData"), // JSON string
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type Session = typeof sessions.$inferSelect;
+export type InsertSession = typeof sessions.$inferInsert;
